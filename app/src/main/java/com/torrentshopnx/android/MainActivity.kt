@@ -1,6 +1,7 @@
 package com.torrentshopnx.android
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
@@ -51,6 +52,28 @@ import com.torrentshopnx.android.ui.AppDestination
 import com.torrentshopnx.android.ui.defaultCatalogSections
 import com.torrentshopnx.android.ui.defaultSettingsSections
 
+
+
+/** Launcher activity with a visible fallback instead of an unexplained process crash. */
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        try {
+            setContent { TorrentShopApp() }
+        } catch (error: Throwable) {
+            Log.e("TorrentShopNX", "Failed to compose main screen", error)
+            setContent {
+                MaterialTheme {
+                    Column(Modifier.fillMaxSize().padding(24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Text("TorrentShopNX could not start", style = MaterialTheme.typography.titleLarge)
+                        Text(error.message ?: error.javaClass.simpleName)
+                        Text("Please share the crash log with the developer.", style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+            }
+        }
+    }
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
