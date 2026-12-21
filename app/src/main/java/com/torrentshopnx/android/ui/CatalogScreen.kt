@@ -7,6 +7,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -93,6 +94,7 @@ private class JsonCatalogRepository(private val context: Context) {
 @Composable
 fun TorrentCatalogScreen(search: String, onSearch: (String) -> Unit, selectedTab: Int, onTab: (Int) -> Unit) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val repository = remember(context) { JsonCatalogRepository(context) }
     var entries by remember { mutableStateOf<List<CatalogEntryUi>>(emptyList()) }
     var sources by remember { mutableStateOf(repository.sources()) }
@@ -130,7 +132,7 @@ fun TorrentCatalogScreen(search: String, onSearch: (String) -> Unit, selectedTab
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             TextButton(onClick = { showAddSource = true }) { Text("+ Source") }
-            TextButton(enabled = !loading && sources.isNotEmpty(), onClick = { kotlinx.coroutines.MainScope().launch { refresh() } }) {
+            TextButton(enabled = !loading && sources.isNotEmpty(), onClick = { scope.launch { refresh() } }) {
                 Text(if (loading) "Loading…" else "Refresh")
             }
         }
