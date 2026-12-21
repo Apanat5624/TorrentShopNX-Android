@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import com.torrentshopnx.android.ui.AppDestination
 import com.torrentshopnx.android.ui.defaultCatalogSections
 import com.torrentshopnx.android.ui.defaultSettingsSections
+import com.torrentshopnx.android.ui.TorrentCatalogScreen
 
 
 
@@ -127,7 +128,7 @@ private fun TorrentShopApp() {
                         onNavigate = { destination = it },
                         onRemoteAdd = { destination = AppDestination.REMOTE_ADD }
                     )
-                    AppDestination.CATALOG -> CatalogScreen(search, { search = it }, catalogTab, { catalogTab = it })
+                    AppDestination.CATALOG -> TorrentCatalogScreen(search, { search = it }, catalogTab, { catalogTab = it })
                     AppDestination.RETRO -> RetroScreen()
                     AppDestination.LIBRARY -> LibraryScreen()
                     AppDestination.DOWNLOADS -> DownloadsScreen()
@@ -236,45 +237,6 @@ private fun DashboardTile(title: String, description: String, index: String, onC
                 Text(description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Text("›", style = MaterialTheme.typography.headlineMedium)
-        }
-    }
-}
-
-@Composable
-private fun CatalogScreen(search: String, onSearch: (String) -> Unit, selectedTab: Int, onTab: (Int) -> Unit) {
-    val tabs = defaultCatalogSections
-    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        ScreenTitle("Catalog", "Master–detail discovery and release browsing")
-        OutlinedTextField(value = search, onValueChange = onSearch, modifier = Modifier.fillMaxWidth(),
-            label = { Text("Search catalog") }, singleLine = true)
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            FilterChip(selected = false, onClick = {}, label = { Text("Filters") })
-            FilterChip(selected = false, onClick = {}, label = { Text("Sort") })
-            FilterChip(selected = false, onClick = {}, label = { Text("Language") })
-        }
-        TabRow(selectedTabIndex = selectedTab.coerceIn(0, tabs.lastIndex)) {
-            tabs.forEachIndexed { idx, item ->
-                Tab(selected = selectedTab == idx, onClick = { onTab(idx) },
-                    text = { Text(item.title, maxLines = 1, overflow = TextOverflow.Ellipsis) })
-            }
-        }
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            item { Text(tabs[selectedTab.coerceIn(0, tabs.lastIndex)].subtitle,
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-            item {
-                ScreenTitle("Catalog Sources", "JSON · RSS · Magnet · Torrent")
-                CatalogRow("Community Catalog", "JSON source · Not loaded")
-                CatalogRow("RSS Feed", "RSS source · Not loaded")
-            }
-            item {
-                Card(Modifier.fillMaxWidth()) {
-                    Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                        Text("No catalog data yet", style = MaterialTheme.typography.titleMedium)
-                        Text("Configure source URLs in Settings → General → Catalog Sources.",
-                            style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-            }
         }
     }
 }
