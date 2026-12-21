@@ -10,42 +10,40 @@ An Android-first porting project based on [Langegen/TorrentShopNX](https://githu
 - Kotlin + Jetpack Compose user interface.
 - Native C/C++ engine integration through Android NDK/JNI where practical.
 - Background transfers using Android foreground services and notifications.
-- Explicit user control over storage destinations, network use, and transfer lifecycle.
-- Keep platform-specific Android code separated from portable torrent logic.
+- User-controlled storage destinations, network use, and transfer lifecycle.
+- Platform-independent BitTorrent protocol code isolated from Android-specific code.
 
-## Planned modules
+## Current app foundation
 
-| Module | Responsibility | Status |
-|---|---|---|
-| app | Compose UI, navigation, app lifecycle | Bootstrap |
-| core/model | Torrent, file, and task models | Planned |
-| core/engine-api | Engine abstraction and events | Planned |
-| core/data | Repository and persistence | Planned |
-| core/download | Queue and transfer orchestration | Planned |
-| platform/android | Foreground service, notifications, SAF | Planned |
-| native | JNI / CMake integration | Stub |
-| engine-port | Portable BitTorrent implementation | Not started |
+- Compose navigation: Home, Catalog, Downloads, Files, Settings.
+- Domain model for transfer tasks and states.
+- `TorrentEngine` interface and `TorrentRepository` boundary.
+- JNI/CMake smoke-test stub.
+- Android foreground download-service scaffold.
+- GitHub Actions debug-APK workflow.
 
-## Porting strategy
+The native engine adapter deliberately reports `NotImplementedError` until the protocol engine is ported. This is not yet a working torrent downloader.
 
-1. Audit the upstream source and identify portable components.
-2. Preserve attribution and license notices for any reused code.
-3. Isolate Nintendo Switch-only APIs and UI from portable logic.
-4. Port and test bencode, magnet parsing, metadata, tracker and peer protocol layers.
-5. Add piece scheduling, hashing, storage, resume data, DHT and uTP incrementally.
-6. Integrate the engine with Android lifecycle and Storage Access Framework.
-7. Add integration tests, device testing, and reproducible APK builds.
+## Porting roadmap
+
+1. Audit upstream modules and pin an exact upstream commit.
+2. Preserve GPL-3.0 notices and audit vendored dependencies/submodules.
+3. Port protocol/data pieces incrementally: bencode, magnet parsing, metadata, trackers, peer wire, hashing, piece selection, DHT, PEX, uTP and MSE.
+4. Replace Switch networking, filesystem, threading, UI and device-specific code with Android-compatible implementations.
+5. Integrate Android Storage Access Framework, persistent queue/resume data, foreground service notifications, and metered-network controls.
+6. Add parser/engine tests, device tests and reproducible APK/AAB builds.
 
 ## Build
 
-Open this project in Android Studio with a compatible Android SDK and NDK installation. The initial scaffold is not yet a verified build; Gradle wrapper and CI hardening will be completed in the next milestone.
+Open in Android Studio with a compatible Android SDK, JDK 17, Android NDK and CMake. The project is at scaffold stage; the build workflow and wrapper are still being hardened. Do not treat a successful UI build as proof that BitTorrent transfers work.
 
 ## Upstream and license
 
 - Upstream: https://github.com/Langegen/TorrentShopNX
-- The upstream repository is licensed under GNU GPL v3. Any derivative distribution must comply with the applicable GPL terms, including providing corresponding source and retaining required notices.
-- This project is a separate Android port and is not affiliated with or endorsed by the upstream maintainer.
+- Upstream license: GNU GPL v3. Any derivative distribution must meet applicable GPL obligations, including corresponding source and required notices.
+- See [UPSTREAM.md](UPSTREAM.md) for provenance and [docs/PORTING_PLAN.md](docs/PORTING_PLAN.md) for the full plan.
+- This project is independent and is not affiliated with or endorsed by the upstream maintainer.
 
-## Safety and intended use
+## Intended use
 
-This project is a general-purpose BitTorrent client port. Users are responsible for ensuring that content they download, share, or install is lawful and that they have the rights to access it. No copyrighted game or application content is bundled with this project.
+A general-purpose BitTorrent port. Users are responsible for ensuring that downloaded or shared content is lawful and that they have the rights to access it. No copyrighted game or application content is bundled.
