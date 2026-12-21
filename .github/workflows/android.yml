@@ -12,6 +12,9 @@ permissions:
 jobs:
   build-debug:
     runs-on: ubuntu-latest
+    concurrency:
+      group: android-debug-${{ github.ref }}
+      cancel-in-progress: true
     env:
       ANDROID_HOME: /usr/local/lib/android/sdk
       ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
