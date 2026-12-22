@@ -74,7 +74,10 @@ jobs:
           api-level: ${{ matrix.api-level }}
           target: google_apis
           arch: x86_64
-          profile: pixel_6
+          profile: pixel_2
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          boot-timeout: 900
           script: |
             APK="$(find app-apk -name '*.apk' -print -quit)"
             test -n "$APK"
