@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun CatalogHubScreen(search: String, onSearch: (String) -> Unit) {
     var selectedCatalog by remember { mutableIntStateOf(0) }
-    val sections = listOf("Nintendo Switch", "Native Ports", "Retro / PC / Homebrew")
+    val sections = listOf("Nintendo Switch", "Native Ports")
 
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         ScrollableTabRow(selectedTabIndex = selectedCatalog) {
@@ -39,10 +39,7 @@ fun CatalogHubScreen(search: String, onSearch: (String) -> Unit) {
         when (selectedCatalog) {
             0 -> TorrentCatalogScreen(search, onSearch, 0, {})
             1 -> RecompaCatalogScreen(search, onSearch)
-            else -> Column(Modifier.padding(16.dp)) {
-                Text("Retro / PC / Homebrew", style = MaterialTheme.typography.titleLarge)
-                Text("This section will connect to its own platform catalog sources. Recompa Native Ports is available in the Native Ports section.")
-            }
+            else -> RecompaCatalogScreen(search, onSearch)
         }
     }
 }
