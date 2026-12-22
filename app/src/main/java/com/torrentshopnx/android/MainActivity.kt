@@ -52,6 +52,7 @@ import com.torrentshopnx.android.ui.AppDestination
 import com.torrentshopnx.android.ui.defaultCatalogSections
 import com.torrentshopnx.android.ui.defaultSettingsSections
 import com.torrentshopnx.android.ui.TorrentCatalogScreen
+import com.torrentshopnx.android.ui.RecompaCatalogScreen
 
 
 
@@ -82,6 +83,7 @@ private fun TorrentShopApp() {
     var destination by remember { mutableStateOf(AppDestination.DASHBOARD) }
     var search by remember { mutableStateOf("") }
     var catalogTab by remember { mutableStateOf(0) }
+    var catalogMode by remember { mutableStateOf(0) }
     var settingsTab by remember { mutableStateOf(0) }
 
     MaterialTheme {
@@ -128,7 +130,16 @@ private fun TorrentShopApp() {
                         onNavigate = { destination = it },
                         onRemoteAdd = { destination = AppDestination.REMOTE_ADD }
                     )
-                    AppDestination.CATALOG -> TorrentCatalogScreen(search, { search = it }, catalogTab, { catalogTab = it })
+                    AppDestination.CATALOG -> {
+                        Column {
+                            androidx.compose.material3.TabRow(selectedTabIndex = catalogMode) {
+                                androidx.compose.material3.Tab(selected = catalogMode == 0, onClick = { catalogMode = 0 }, text = { Text("Torrent Catalog") })
+                                androidx.compose.material3.Tab(selected = catalogMode == 1, onClick = { catalogMode = 1 }, text = { Text("Native Ports") })
+                            }
+                            if (catalogMode == 0) TorrentCatalogScreen(search, { search = it }, catalogTab, { catalogTab = it })
+                            else RecompaCatalogScreen(search, { search = it })
+                        }
+                    }
                     AppDestination.RETRO -> RetroScreen()
                     AppDestination.LIBRARY -> LibraryScreen()
                     AppDestination.DOWNLOADS -> DownloadsScreen()
