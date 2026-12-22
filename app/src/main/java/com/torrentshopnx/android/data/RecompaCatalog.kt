@@ -179,6 +179,7 @@ class RecompaCatalogRepository(
         for (key in keys) {
             val candidate = obj.optString(key)
             if (candidate.startsWith("https://")) return candidate
+            if (candidate.startsWith("/")) return "https://recompa.app" + candidate
         }
         return null
     }
