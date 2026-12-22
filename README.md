@@ -47,3 +47,18 @@ Open in Android Studio with a compatible Android SDK, JDK 17, Android NDK and CM
 ## Intended use
 
 A general-purpose BitTorrent port. Users are responsible for ensuring that downloaded or shared content is lawful and that they have the rights to access it. No copyrighted game or application content is bundled.
+
+## Recompa native ports catalog integration
+
+TorrentShopNX Android includes a separate **Native Ports** catalog tab adapted from
+[Recompa](https://github.com/kalasyan/recompa) (GPL-3.0). It reads Recompa's public
+`index.json` catalog with fallback hosts and a local last-known-good cache. This is a
+catalog/browser integration only: Recompa's full installer, game-file wizard, signature
+verification and compatibility-report services are not represented as implemented here.
+
+The Nintendo Switch torrent catalog and Recompa native-port catalog remain separate.
+Recompa lists Android-native ports of games and tools; it is not a source of Switch ROMs
+or torrent magnets. No copyrighted game files are bundled.
+
+The Recompa-derived catalog adapter is in
+`app/src/main/java/com/torrentshopnx/android/data/RecompaCatalog.kt`.
